@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Each release includes `daily_goals.zip`: HACS installs from it, and its downloads are counted in the README.
+
 ## [1.0.2] - 2026-11-19
 
 ### Fixed

@@ -2,6 +2,8 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 [![GitHub release](https://img.shields.io/github/v/release/artech-lab/ha-daily-goals)](https://github.com/artech-lab/ha-daily-goals/releases)
+[![Downloads](https://img.shields.io/github/downloads/artech-lab/ha-daily-goals/total)](https://github.com/artech-lab/ha-daily-goals/releases)
+[![Downloads of the latest release](https://img.shields.io/github/downloads/artech-lab/ha-daily-goals/latest/total)](https://github.com/artech-lab/ha-daily-goals/releases/latest)
 [![Validate](https://github.com/artech-lab/ha-daily-goals/actions/workflows/validate.yml/badge.svg)](https://github.com/artech-lab/ha-daily-goals/actions/workflows/validate.yml)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 

@@ -46,7 +46,8 @@ Slash commands: `/publish` (first publication) and `/release X.Y.Z` (later versi
 - **One version**: `manifest.json` -> `version`. The integration appends it to the card URL
   (`?v=`), the card reads it from `import.meta.url`. Never hard-code it elsewhere (a test checks).
 - **One release step**: pushing a new manifest version to `main` makes the `Release` job of
-  `.github/workflows/validate.yml` create the tag and the GitHub release after all checks pass.
+  `.github/workflows/validate.yml` create the tag and the GitHub release after all checks pass, with
+  `daily_goals.zip` attached: HACS installs from it (`zip_release` in `hacs.json`) and its downloads are counted.
 - **Goals are config subentries** (type `goal`). Adding, changing or removing one reloads the entry; the
   entities of a goal belong to its subentry, so they disappear with it. A goal ID is its subentry ID.
   A device belongs to one subentry: every goal has its own device (via_device = the entry's device); never
