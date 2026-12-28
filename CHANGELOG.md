@@ -6,8 +6,27 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-28
+
+### Added
+
+- New card layout **roll**, now the default: the month is a song. Every day is half a bar, every goal is a
+  part of the band and plays only on the days it was achieved. Play the month, tap or drag over the days,
+  tap a goal to hear its part, browse the past months, choose between *House*, *Synthwave* and *Lo-fi*.
+  The sound is synthesized in the browser: nothing is downloaded.
+- History of the goals achieved on each day, kept for 13 months. The days before the update are rebuilt
+  once, as an estimate, from the long-term statistics of the progress sensors.
+- WebSocket command `daily_goals/month`, used by the card.
+
+- Adding a language needs no change to the code: the checks cover every language found, and the README
+  explains the three places to translate.
+
 ### Changed
 
+- The card shows the new layout after the update. For the previous one choose *Rings* in the card editor,
+  or set `layout: rings`; it is unchanged.
+- Goals, streak, points, rewards, notifications, events and entities work as before.
+- Removing the integration also deletes its stored files.
 - Each release includes `daily_goals.zip`: HACS installs from it, and its downloads are counted in the README.
 
 ## [1.0.2] - 2026-11-19

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from homeassistant.components import websocket_api
 from homeassistant.components.frontend import add_extra_js_url
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.components.sensor import DOMAIN as SENSOR_DOMAIN
@@ -12,6 +13,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import config_validation as cv, service
+from homeassistant.helpers.storage import Store
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.loader import async_get_integration
 import voluptuous as vol
@@ -24,8 +26,11 @@ from .const import (
     CARD_URL,
     DOMAIN,
     SERVICE_SET_STATISTICS,
+    STORAGE_VERSION,
 )
+from .history import history_key
 from .tracker import GoalTracker
+from .websocket import ws_month
 
 PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.SENSOR]
 
@@ -49,6 +54,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     await hass.http.async_register_static_paths([StaticPathConfig(CARD_URL, str(card), cache_headers=False)])
     add_extra_js_url(hass, f"{CARD_URL}?v={version}")
 
+    websocket_api.async_register_command(hass, ws_month)
     service.async_register_platform_entity_service(
         hass,
         DOMAIN,
@@ -72,6 +78,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: DailyGoalsConfigEntry) -
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     tracker.async_start()
+    entry.async_create_background_task(hass, tracker.async_backfill(), f"{DOMAIN} backfill")
     # Options and goals (subentries) changed: start again with the new configuration.
     entry.async_on_unload(entry.add_update_listener(_async_reload))
     return True
@@ -82,6 +89,12 @@ async def async_unload_entry(hass: HomeAssistant, entry: DailyGoalsConfigEntry) 
     if unloaded := await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
         await entry.runtime_data.async_stop()
     return unloaded
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: DailyGoalsConfigEntry) -> None:
+    """Delete the files of a removed entry."""
+    for key in (f"{DOMAIN}.{entry.entry_id}", history_key(entry.entry_id)):
+        await Store(hass, STORAGE_VERSION, key).async_remove()
 
 
 async def _async_reload(hass: HomeAssistant, entry: DailyGoalsConfigEntry) -> None:

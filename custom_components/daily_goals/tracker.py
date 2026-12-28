@@ -10,9 +10,10 @@ from typing import Any
 
 from homeassistant.components import persistent_notification
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import ATTR_UNIT_OF_MEASUREMENT
+from homeassistant.const import ATTR_UNIT_OF_MEASUREMENT, Platform
 from homeassistant.core import Event, EventStateChangedData, HomeAssistant, State, callback
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.event import async_track_state_change_event, async_track_time_change
 from homeassistant.helpers.storage import Store
@@ -43,6 +44,7 @@ from .goals import (
     numeric,
     progress as goal_progress,
 )
+from .history import GoalHistory, async_statistics_days
 from .messages import text
 
 _LOGGER = logging.getLogger(__name__)
@@ -67,6 +69,7 @@ class GoalTracker:
         }
         self.groups = link_groups({goal.id: goal.link for goal in self.goals.values()})
         self._store: Store[dict[str, Any]] = Store(hass, STORAGE_VERSION, f"{DOMAIN}.{entry.entry_id}")
+        self.history = GoalHistory(hass, entry.entry_id)
         self._unsubs: list[Callable[[], None]] = []
         self._tasks: set[Any] = set()
         # State of the day (persisted)
@@ -145,6 +148,7 @@ class GoalTracker:
         self.best_streak = int(data.get("best_streak", 0))
         self.best_before_perfect = int(data.get("best_before_perfect", self.best_streak))
         self.total_points = int(data.get("total_points", 0))
+        await self.history.async_load(self.goals)
 
     @callback
     def async_start(self) -> None:
@@ -176,6 +180,7 @@ class GoalTracker:
         while self._unsubs:
             self._unsubs.pop()()
         await self._store.async_save(self._data())
+        await self.history.async_save()
 
     def _data(self) -> dict[str, Any]:
         return {
@@ -207,6 +212,8 @@ class GoalTracker:
         """Start a new day: the streak survives only if yesterday was perfect."""
         if self.day is not None and not (self.perfect and (today - self.day).days == 1):
             self.streak = 0
+        if self.day is not None and self.day < today and self.goals:
+            self.history.record(self.day, self.goals, self.achieved)
         self.day = today
         self.achieved = set()
         self.perfect = False
@@ -398,6 +405,29 @@ class GoalTracker:
         self.best_streak = max(self.best_streak, self.streak)
         self._changed()
 
+    # ------------------------------------------------------------ history
+    async def async_backfill(self) -> None:
+        """Rebuild once the days before the history existed (needs the recorder)."""
+        if self.history.backfilled or "recorder" not in self.hass.config.components:
+            return
+        registry = er.async_get(self.hass)
+        sensors = {
+            goal: entity_id
+            for goal in self.goals
+            if (
+                entity_id := registry.async_get_entity_id(
+                    Platform.SENSOR, DOMAIN, f"{self.entry.entry_id}_{goal}_progress"
+                )
+            )
+        }
+        self.history.fill(await async_statistics_days(self.hass, sensors, self.groups, dt_util.now().date()))
+
+    def month(self, month: str | None = None) -> dict[str, Any]:
+        """A month (``YYYY-MM``, default the current one) as the card plays it."""
+        today = dt_util.now().date()
+        year, number = (int(part) for part in month.split("-")) if month else (today.year, today.month)
+        return self.history.month(year, number, today, list(self.goals), self.achieved)
+
     # ------------------------------------------------------------ card and diagnostics
     def card_data(self) -> list[dict[str, Any]]:
         """Everything the card shows about each goal, in the order they were added."""
@@ -432,6 +462,7 @@ class GoalTracker:
         return {
             "version": self.version,
             **self._data(),
+            "history_days": len(self.history.days),
             "groups": sorted(sorted(group) for group in set(self.groups.values()) if len(group) > 1),
             "goals": [
                 {

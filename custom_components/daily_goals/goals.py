@@ -30,6 +30,7 @@ from .const import (
     DailyReset,
     Direction,
 )
+from .messages import NUMBER_FORMATS, language_code
 
 INVALID_STATES = ("unknown", "unavailable", "none", "")
 
@@ -142,15 +143,12 @@ def effective(met: Mapping[str, bool], groups: Mapping[str, frozenset[str]]) -> 
 
 
 def format_number(value: float, decimals: int, language: str) -> str:
-    """A number formatted like the card does (Unicode CLDR rules, as in the browser).
-
-    English groups thousands with a comma; Italian uses a decimal comma and groups
-    with a dot only from five integer digits (7500, but 12.345).
-    """
-    if language.split("-")[0].lower() != "it":
-        return f"{value:,.{decimals}f}"
-    grouped = f"{value:,.{decimals}f}" if abs(value) >= 10000 else f"{value:.{decimals}f}"
-    return grouped.replace(",", "\x00").replace(".", ",").replace("\x00", ".")
+    """A number formatted like the card does (Unicode CLDR rules, as in the browser)."""
+    style = NUMBER_FORMATS[language_code(language)]
+    # Rounded first: 9999.6 without decimals is a five-digit number.
+    grouped = abs(round(value, decimals)) >= style.group_from
+    text = f"{value:,.{decimals}f}" if grouped else f"{value:.{decimals}f}"
+    return text.translate({ord(","): style.group, ord("."): style.decimal})
 
 
 def new_milestone(streak: int) -> bool:

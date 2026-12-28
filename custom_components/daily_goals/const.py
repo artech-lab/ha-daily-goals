@@ -68,6 +68,7 @@ SOURCE_DOMAINS: Final = ["sensor", "number", "input_number", "counter"]
 STREAK_MILESTONES: Final = (3, 7, 14, 21, 30, 50, 100, 150, 200, 365)
 
 STORAGE_VERSION: Final = 1
+HISTORY_DAYS: Final = 400  # past days kept for the monthly song: 13 months
 
 # Events fired on the bus, for automations that hand out real-world rewards.
 EVENT_GOAL_ACHIEVED: Final = f"{DOMAIN}_goal_achieved"

@@ -14,7 +14,7 @@ with a notification (a different fun picture every day on the mobile app). Achie
 get a perfect day; string perfect days together for a streak. No helpers, no templates, no automations,
 no YAML.
 
-The interface is available in English and Italian.
+The interface is available in English and Italian; [other languages](#translations) are welcome.
 
 <img src="https://raw.githubusercontent.com/artech-lab/ha-daily-goals/main/images/card.png" alt="The card with fictional demo data, light and dark theme" width="760">
 
@@ -51,6 +51,7 @@ sensor → value of today → target reached? → points, reward, notification �
   midnight.
 - **Events** — `daily_goals_goal_achieved` and `daily_goals_perfect_day`, to hand out real-world rewards
   with an automation.
+- **The month as a song** — the card plays the goals you achieved, day after day: see [The card](#the-card).
 - **Dashboard card** — served and loaded by the integration itself: no dashboard resource to add, and it
   is always the version that matches the integration.
 
@@ -97,7 +98,7 @@ Manual alternative: copy `custom_components/daily_goals` into your `custom_compo
    | **Reward** → Points | 10 | Points earned when the goal is achieved. |
    | **Reward** → Reward | — | A prize you give yourself. |
    | **Reward** → Notify | on | Send a notification for this goal. |
-   | **Appearance** → Icon, Color | target, palette | Icon and ring color on the card. |
+   | **Appearance** → Icon, Color | target, palette | Icon and color on the card. |
    | **Appearance** → Unit | unit of the sensor | Unit shown with the value. |
    | **Appearance** → Decimal places | 0 | 0–2. |
    | **Appearance** → Text while waiting | *Waiting for today's value* | Invitation shown until today's value arrives. |
@@ -124,20 +125,43 @@ Manual alternative: copy `custom_components/daily_goals` into your `custom_compo
 *Settings → Devices & services → Daily Goals → Configure*: the notification fields and the perfect-day
 reward, as in the setup.
 
+### The card
+
+The default layout, *roll*, turns the month into a song. Every column is a day and lasts half a bar; every
+row is a goal and is one part of the band (kick, bass, chords, voice…), which plays **only on the days the
+goal was achieved**. The more goals you achieve, the fuller the music; perfect days are highlighted.
+
+- **Play** the month so far; the days before the first data are skipped. The arrows open the past months.
+- **Tap or drag over the days** to hear them one by one (arrow keys work too).
+- **Tap the icon of a goal** to hear its part and see its value, what is missing, or its reward. Tap the box
+  at the bottom to open its sensor.
+- **House, Synthwave, Lo-fi** — the same month in three styles. The browser remembers your choice.
+- Today is outlined; goals on the way fill their cell from the bottom.
+
+The sound is synthesized in the browser, nothing is downloaded, and it never starts by itself. A goal keeps
+its sound even when other goals are added or removed.
+
+The history starts with version 2.0.0 and covers 13 months. The days before are rebuilt once from the
+long-term statistics of the *Progress* sensors: an estimate, because the progress is rounded and linked goals
+are only known to have been met on the same day. Days without data stay empty.
+
+The *rings* layout shows the values of today: each goal in a ring that fills towards the target and turns
+green with a badge when the goal is achieved. Tap a goal to open its sensor, the counter to open the goals
+achieved. In both layouts the chips open the streak and the points.
+
+<img src="https://raw.githubusercontent.com/artech-lab/ha-daily-goals/main/images/card-rings.png" alt="The rings layout, light and dark theme" width="760">
+
 ### Card options
 
 | Option | Default | Description |
 | --- | --- | --- |
 | `entity` | — | **Required.** The *Goals achieved* sensor. |
+| `layout` | `roll` | `roll`: the month as a song; `rings`: the values of today. |
 | `title` | *Today's goals* | Card title. |
 | `icon` | `mdi:trophy` | Icon next to the title. |
-| `columns` | `3` | Goals per row, 2–4. |
+| `columns` | `3` | Goals per row, 2–4 (*rings* only). |
 | `show_rewards` | `true` | The reward of an achieved goal in place of *Completed!*, and the perfect-day reward. |
 | `show_stats` | `true` | Streak and points of the day in the header. |
-
-Each goal shows its value in a ring that fills towards the target and turns green with a badge when the
-goal is achieved. Tap a goal to open its sensor, the counter to open the goals achieved, the chips to open
-the streak and the points.
 
 <img src="https://raw.githubusercontent.com/artech-lab/ha-daily-goals/main/images/card-it.png" alt="The card in Italian" width="760">
 
@@ -211,6 +235,7 @@ picture. Only the address of the picture is sent to your phone, which downloads 
 ## Troubleshooting
 
 - **The card is not in the card picker** — reload the browser page once after installing or updating.
+- **No sound** — turn the volume up and, on an iPhone, turn silent mode off.
 - **A goal shows *Waiting for today's value* although the sensor has one** — the goal waits for a new
   value after midnight: choose *Use the current value* for sensors that report rarely (averages, trends).
   Two identical measurements in a row are not told apart, because the state of the sensor does not change.
@@ -218,6 +243,19 @@ picture. Only the address of the picture is sent to your phone, which downloads 
   the goal resets after midnight, not just before.
 - **Something else** — attach the diagnostics (*device page → ⋮ → Download diagnostics*) to a
   [new issue](https://github.com/artech-lab/ha-daily-goals/issues).
+
+## Translations
+
+The card follows the language of your Home Assistant profile, the notifications the language of the server;
+other languages fall back to English. To add one (`xx`), translate the values, not the keys nor the
+`{placeholders}`, in three places:
+
+1. `custom_components/daily_goals/translations/xx.json`: copy `en.json` (setup forms and entity names).
+2. `STRINGS` in `custom_components/daily_goals/frontend/daily-goals-card.js`: copy the `en` block (the card).
+3. `MESSAGES` and `NUMBER_FORMATS` in `custom_components/daily_goals/messages.py` (the notifications).
+
+Write accented letters and symbols as they are: the files are UTF-8. Then open a pull request: the checks find
+the new language by themselves and list every missing key, placeholder or file.
 
 ## Contributing
 

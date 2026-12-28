@@ -3,11 +3,14 @@
 
 A notification is built from the lines below; placeholders are filled by
 ``text()``. Numbers arrive already formatted for the language.
+
+To add a language: copy the ``en`` block of MESSAGES, translate the values, and
+add its line to NUMBER_FORMATS (a test compares it with the browser's format).
 """
 
 from __future__ import annotations
 
-from typing import Final
+from typing import Final, NamedTuple
 
 MESSAGES: Final[dict[str, dict[str, str]]] = {
     "en": {
@@ -43,10 +46,25 @@ MESSAGES: Final[dict[str, dict[str, str]]] = {
 }
 
 
+class NumberFormat(NamedTuple):
+    """How a language writes numbers (Unicode CLDR)."""
+
+    decimal: str
+    group: str
+    group_from: int  # smallest number written with the thousands separator
+
+
+NUMBER_FORMATS: Final[dict[str, NumberFormat]] = {
+    "en": NumberFormat(".", ",", 1000),
+    "it": NumberFormat(",", ".", 10000),
+}
+
+
 def language_code(language: str | None) -> str:
-    """The table to use for a Home Assistant language (``it-IT`` -> ``it``)."""
-    code = (language or "en").split("-")[0].lower()
-    return code if code in MESSAGES else "en"
+    """The table to use for a Home Assistant language: ``pt-BR``, then ``pt``, then English."""
+    full = (language or "en").replace("_", "-").lower()
+    codes = {code.lower(): code for code in MESSAGES}
+    return codes.get(full) or codes.get(full.split("-")[0]) or "en"
 
 
 def text(language: str | None, key: str, **values: object) -> str:

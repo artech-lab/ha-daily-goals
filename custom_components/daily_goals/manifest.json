@@ -2,7 +2,8 @@
   "domain": "daily_goals",
   "name": "Daily Goals",
   "after_dependencies": [
-    "notify"
+    "notify",
+    "recorder"
   ],
   "categories": [
     "health_wellbeing"
@@ -13,12 +14,13 @@
   "config_flow": true,
   "dependencies": [
     "frontend",
-    "http"
+    "http",
+    "websocket_api"
   ],
   "documentation": "https://github.com/artech-lab/ha-daily-goals",
   "integration_type": "service",
   "iot_class": "calculated",
   "issue_tracker": "https://github.com/artech-lab/ha-daily-goals/issues",
   "requirements": [],
-  "version": "1.0.2"
+  "version": "2.0.0"
 }

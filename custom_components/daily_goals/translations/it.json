@@ -101,7 +101,7 @@
               },
               "data_description": {
                 "icon": "Predefinita: un bersaglio.",
-                "color": "Colore dell'anello di avanzamento. Predefinito: un colore della tavolozza della card.",
+                "color": "Colore dell'obiettivo sulla card. Predefinito: un colore della tavolozza della card.",
                 "unit": "Predefinita: l'unità del sensore.",
                 "decimals": "Cifre decimali del valore, 0-2.",
                 "waiting_text": "Mostrato nella card finché non arriva il valore di oggi, ad esempio \"Sali sulla bilancia!\". Predefinito: \"In attesa del valore di oggi\"."
@@ -155,7 +155,7 @@
               },
               "data_description": {
                 "icon": "Predefinita: un bersaglio.",
-                "color": "Colore dell'anello di avanzamento. Predefinito: un colore della tavolozza della card.",
+                "color": "Colore dell'obiettivo sulla card. Predefinito: un colore della tavolozza della card.",
                 "unit": "Predefinita: l'unità del sensore.",
                 "decimals": "Cifre decimali del valore, 0-2.",
                 "waiting_text": "Mostrato nella card finché non arriva il valore di oggi, ad esempio \"Sali sulla bilancia!\". Predefinito: \"In attesa del valore di oggi\"."

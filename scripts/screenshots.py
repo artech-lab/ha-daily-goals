@@ -16,7 +16,7 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).parents[1]
-IMAGES = {"en": "card.png", "it": "card-it.png"}
+IMAGES = {"card.png": "lang=en", "card-it.png": "lang=it", "card-rings.png": "lang=en&layout=rings"}
 BRAND = ROOT / "custom_components" / "daily_goals" / "brand"
 
 
@@ -54,9 +54,9 @@ def main() -> None:
     url = f"http://127.0.0.1:{server.server_port}/scripts/preview.html"
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel=os.environ.get("BROWSER_CHANNEL"))
-        for lang, name in IMAGES.items():
+        for name, query in IMAGES.items():
             page = browser.new_page(viewport={"width": 976, "height": 600}, device_scale_factor=2)
-            page.goto(f"{url}?lang={lang}")
+            page.goto(f"{url}?{query}")
             page.wait_for_selector("body[data-ready]")
             page.wait_for_timeout(1500)  # history and frame
             page.locator("body").screenshot(path=str(ROOT / "images" / name), animations="disabled")

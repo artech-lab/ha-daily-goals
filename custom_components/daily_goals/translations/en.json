@@ -101,7 +101,7 @@
               },
               "data_description": {
                 "icon": "Default: a target.",
-                "color": "Color of the progress ring. Default: a color of the card palette.",
+                "color": "Color of the goal on the card. Default: a color of the card palette.",
                 "unit": "Default: the unit of the sensor.",
                 "decimals": "Decimal places of the value, 0-2.",
                 "waiting_text": "Shown on the card until today's value arrives, for example \"Step on the scale!\". Default: \"Waiting for today's value\"."
@@ -155,7 +155,7 @@
               },
               "data_description": {
                 "icon": "Default: a target.",
-                "color": "Color of the progress ring. Default: a color of the card palette.",
+                "color": "Color of the goal on the card. Default: a color of the card palette.",
                 "unit": "Default: the unit of the sensor.",
                 "decimals": "Decimal places of the value, 0-2.",
                 "waiting_text": "Shown on the card until today's value arrives, for example \"Step on the scale!\". Default: \"Waiting for today's value\"."
