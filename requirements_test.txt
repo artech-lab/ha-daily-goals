@@ -1,2 +1,5 @@
 pytest-homeassistant-custom-component
+# The version Home Assistant 2026.10.4 pins; pip does not apply its constraints.
+# Remove once pytest-homeassistant-custom-component works with habluetooth 10.
+habluetooth==7.1.2
 ruff
