@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-29
+
+### Changed
+
+- Roll layout: the buttons, the chips and the background of the track use a light transparent tint, so they follow
+  themes with a translucent or coloured card. Themes can set it with `--ha-card-background-secondary`.
+- Roll layout: *Play* and the selected style take their colour from the theme (`--primary-color`) instead of amber.
+
 ## [2.0.0] - 2026-12-28
 
 ### Added

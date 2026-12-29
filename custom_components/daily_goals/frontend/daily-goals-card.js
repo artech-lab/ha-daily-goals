@@ -605,7 +605,8 @@ const ROLL_RETRY_MS = 5000;
 
 const ROLL_CSS = `
 .wrap{container-type:inline-size;display:flex;flex-direction:column;gap:14px;padding:4px 0 2px;color:var(--primary-text-color);
-  --dg-surface:color-mix(in srgb,var(--primary-text-color) 7%,var(--card-background-color,#fff));
+  --dg-surface:var(--ha-card-background-secondary,color-mix(in srgb,var(--primary-text-color) 6%,transparent));
+  --dg-accent:var(--primary-color,#03a9f4);--dg-accent-bg:color-mix(in srgb,var(--dg-accent) 14%,transparent);
   --dg-track:color-mix(in srgb,var(--primary-text-color) 24%,var(--card-background-color,#fff));
   --dg-amber:var(--amber-color,#ffc107)}
 .wrap button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
@@ -629,11 +630,11 @@ const ROLL_CSS = `
 .icons button.on{background:color-mix(in srgb,currentColor 25%,transparent)}
 .icons ha-icon{display:flex}
 .wrap canvas{display:block;width:100%;touch-action:pan-y;cursor:pointer;border-radius:10px}
-.wrap .play{min-height:48px;padding:4px 14px;border-radius:24px;background:var(--dg-amber);color:#141414;font-size:15px;font-weight:500;
+.wrap .play{min-height:48px;padding:4px 14px;border-radius:24px;background:var(--dg-accent-bg);color:var(--dg-accent);font-size:15px;font-weight:500;
   display:flex;align-items:center;justify-content:center;gap:8px}
 .seg{display:flex;border-radius:20px;background:var(--dg-surface)}
 .seg button{flex:1;height:40px;border-radius:20px;font-size:14px;font-weight:500}
-.seg button[aria-pressed=true]{background:var(--dg-amber);color:#141414}
+.seg button[aria-pressed=true]{background:var(--dg-accent-bg);color:var(--dg-accent)}
 .wrap .det{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-radius:12px;background:var(--dg-surface);
   text-align:left;width:100%;box-sizing:border-box}
 .det .ci{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:color-mix(in srgb,currentColor 20%,transparent)}
