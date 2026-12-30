@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [2.0.2] - 2026-12-30
+
+### Changed
+
+- Daily Goals is in the HACS default store: no custom repository to add.
+
+### Fixed
+
+- The minimum version is now Home Assistant 2025.10, declared as 2025.8 by mistake: the setup failed on older versions.
+
 ## [2.0.1] - 2026-12-29
 
 ### Changed

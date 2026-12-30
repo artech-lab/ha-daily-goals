@@ -1,6 +1,6 @@
 # Daily Goals
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/default)
 [![GitHub release](https://img.shields.io/github/v/release/artech-lab/ha-daily-goals)](https://github.com/artech-lab/ha-daily-goals/releases)
 [![Downloads](https://img.shields.io/github/downloads/artech-lab/ha-daily-goals/total)](https://github.com/artech-lab/ha-daily-goals/releases)
 [![Downloads of the latest release](https://img.shields.io/github/downloads/artech-lab/ha-daily-goals/latest/total)](https://github.com/artech-lab/ha-daily-goals/releases/latest)
@@ -57,15 +57,14 @@ sensor → value of today → target reached? → points, reward, notification �
 
 ## Requirements
 
-- Home Assistant 2025.8 or newer.
+- Home Assistant 2025.10 or newer.
 - Optional: the Home Assistant companion app, for push notifications with pictures.
 
 ## Installation
 
 [![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=artech-lab&repository=ha-daily-goals&category=integration)
 
-1. In HACS (*Marketplace* from Home Assistant 2026.11) search for **Daily Goals**. If it is not listed,
-   add `https://github.com/artech-lab/ha-daily-goals` as a custom repository with type **Integration**.
+1. In HACS (*Marketplace* from Home Assistant 2026.11) search for **Daily Goals**.
 2. Download it and restart Home Assistant.
 
 Manual alternative: copy `custom_components/daily_goals` into your `custom_components` folder and restart.
